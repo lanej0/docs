@@ -6,7 +6,11 @@ icon: "rocket"
 
 Getting started with TestResult is easy. Just follow these steps:
 
-Download our [JavaScript](https://testresult.co/downloads/testresult-reporter.zip) test reporter or download our [TypeScript](https://testresult.co/downloads/testresult-reporter-ts.zip) reporter
+Download our [JavaScript](https://testresult.co/downloads/testresult-reporter.zip) test reporter or download our [TypeScript](https://testresult.co/downloads/testresult-reporter-ts.zip) reporter.  You'll just have to add axios as well to upload results
+
+```shellscript
+npm install --save-dev axios
+```
 
 Add the reporter to your Playwright config:
 
@@ -25,7 +29,7 @@ module.exports = defineConfig({
 
 Set your environment variables:
 
-```text
+```shellscript
 export API_KEY= Find in Account Settings
 export TEST_SOURCE_UUID= Find it on your test suite page
 ```

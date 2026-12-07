@@ -5,6 +5,11 @@ icon: "sign-posts-wrench"
 ---
 
 1. [Download](https://testresult.co/downloads/testresult-reporter.zip) our test reporter.
+2. Install axios 
+
+   ```shellscript
+   npm install --save-dev axios
+   ```
 2. Add the reporter to your Playwright config:
 
 ```js
@@ -22,7 +27,7 @@ module.exports = defineConfig({
 
 3. Set your environment variables:
 
-```text
+```shellscript
 export API_KEY= Find in Account Settings
 export TEST_SOURCE_UUID= Find it on your test suite page
 ```
