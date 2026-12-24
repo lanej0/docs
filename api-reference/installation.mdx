@@ -4,26 +4,26 @@ description: "Getting started with TestResult is easy. Just follow these steps:"
 icon: "sign-posts-wrench"
 ---
 
-1. [Download](https://testresult.co/downloads/testresult-reporter.zip) our test reporter.
-2. Install axios 
+1. Install the reporter from npm:
 
    ```shellscript
-   npm install --save-dev axios
+   npm install --save-dev @testresult/playwright-reporter
    ```
+
 2. Add the reporter to your Playwright config:
 
-```js
-// playwright.config.js
+   ```js
+   // playwright.config.js or playwright.config.ts
+   import { defineConfig } from "@playwright/test";
 
-const reporter = [];
-if (process.env.CI) {
-  reporter.push(["./testresult-reporter.js"]);
-}
-module.exports = defineConfig({
-  reporter,
-  // ... rest of your config
-});
-```
+   export default defineConfig({
+     reporter: process.env.CI ? [["@testresult/playwright-reporter"]] : "list",
+     projects: [{ name: "chromium" }], // every project needs a name
+     // ... rest of your config
+   });
+   ```
+
+   Can't use npm? Download the [JavaScript](https://testresult.co/downloads/testresult-reporter.zip) or [TypeScript](https://testresult.co/downloads/testresult-reporter-ts.zip) file, install `axios`, and point `reporter` at the file.
 
 3. Set your environment variables:
 
