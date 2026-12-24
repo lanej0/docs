@@ -20,7 +20,6 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   reporter: process.env.CI ? [["@testresult/playwright-reporter"]] : "list",
-  projects: [{ name: "chromium" }], // every project needs a name
   // ... rest of your config
 });
 ```
